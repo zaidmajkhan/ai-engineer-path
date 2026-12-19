@@ -185,7 +185,7 @@
    {
     "t": "Call Claude from code",
     "why": "Calling a model from code is the core skill of an AI engineer.",
-    "done": "A tested script that sends a prompt to the Claude API, lets the model use one tool, and handles an API error.",
+    "done": "A tested script that sends a prompt to the Claude API, lets the model use one tool that queries a small SQLite supply-chain table (inventory and lead times), and handles an API error.",
     "res": [
      [
       "Anthropic Academy courses",
@@ -254,8 +254,8 @@
     "done": "Write five queries (filter, join, group, aggregate, sort) on a small dataset and explain each.",
     "res": [
      [
-      "Resource gets verified when you reach this lesson",
-      ""
+      "SQLBolt: interactive SQL lessons (filtering, joins, aggregates)",
+      "https://sqlbolt.com/"
      ]
     ]
    }
@@ -267,7 +267,7 @@
   "name": "Stage 2: Classical machine learning",
   "when": "Jan 3 to 9 (light week)",
   "dir": "stage-2-classical-ml",
-  "goal": "Build linear regression from scratch in NumPy, match scikit-learn, and score your Stage 0 script with an eval set.",
+  "goal": "Build linear regression from scratch in NumPy, match scikit-learn, score your Stage 0 script with an eval set, and beat a naive forecast baseline on supply-chain data.",
   "lessons": [
    {
     "t": "Linear regression from scratch",
@@ -299,6 +299,17 @@
      [
       "Hamel Husain: Your AI Product Needs Evals",
       "https://hamel.dev/blog/posts/evals/"
+     ]
+    ]
+   },
+   {
+    "t": "Forecasting baselines",
+    "why": "Your capstone forecasts demand, and a forecast only means something next to a simple baseline.",
+    "done": "On your supply-chain data, hold out the last weeks, fit a seasonal-naive forecast and an exponential smoothing forecast, report the holdout error for each, and explain which wins and why.",
+    "res": [
+     [
+      "Hyndman and Athanasopoulos: Forecasting: Principles and Practice, 3rd ed (free online; benchmark methods in the toolbox chapter, exponential smoothing in chapter 8)",
+      "https://otexts.com/fpp3/"
      ]
     ]
    }
@@ -404,9 +415,9 @@
     ]
    },
    {
-    "t": "Watch a GPT get built",
-    "why": "Seeing the whole thing built in one sitting ties the stage together. You build it yourself in spring.",
-    "done": "Watch Karpathy's \"Let's build GPT\" and explain each step from input text to output word.",
+    "t": "Build a GPT along with Karpathy",
+    "why": "Typing the whole thing out yourself is what turns attention from a diagram into something you understand. Plan on more than one sitting.",
+    "done": "Code along with Karpathy's \"Let's build GPT\" in your repo, run it, and explain each step from input text to output word.",
     "res": [
      [
       "Karpathy: Let's build GPT (1h56m)",
@@ -427,7 +438,7 @@
    {
     "t": "Structured output and tool use",
     "why": "Tools let a model act on your data instead of only talking.",
-    "done": "Give the model a SQL lookup tool and show it calling the tool correctly with validated output.",
+    "done": "Give the model two tools (a SQL lookup and a calculator), force validated structured output, and show it choosing the right tool for different questions.",
     "res": [
      [
       "Anthropic Academy courses",
@@ -489,7 +500,7 @@
    {
     "t": "Evals at scale",
     "why": "A pass rate is a product decision, not a demand for 100 percent.",
-    "done": "Write 20 test questions with expected answers and report accuracy before and after one change.",
+    "done": "Write 20 test questions with expected answers, including 5 prompt-injection attempts, and report accuracy before and after one change.",
     "res": [
      [
       "Hamel Husain: Your AI Product Needs Evals",
@@ -558,6 +569,17 @@
      [
       "Your design notes",
       ""
+     ]
+    ]
+   },
+   {
+    "t": "Optimization with OR-Tools",
+    "why": "Optimization is the part of this project only an industrial engineer would build well. Learn it on a small problem before it goes inside the agent.",
+    "done": "Solve a small inventory or routing problem with OR-Tools, then explain each constraint in plain words and what changes if you tighten one.",
+    "res": [
+     [
+      "Google OR-Tools: Python guide",
+      "https://developers.google.com/optimization/introduction/python"
      ]
     ]
    },

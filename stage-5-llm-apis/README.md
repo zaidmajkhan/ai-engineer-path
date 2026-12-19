@@ -6,7 +6,7 @@ Soft target: Spring
 
 ## Lessons
 
-1. **Structured output and tool use**: Give the model a SQL lookup tool and show it calling the tool correctly with validated output.
+1. **Structured output and tool use**: Give the model two tools (a SQL lookup and a calculator), force validated structured output, and show it choosing the right tool for different questions.
 2. **Prompts, errors, and cost**: Add retries, input checks, and a per-request cost log, with tests for each.
 
 Put one notebook or script per lesson in this folder. Write it yourself first, then ask AI to review it.
