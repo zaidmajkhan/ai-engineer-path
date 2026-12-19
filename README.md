@@ -1,23 +1,25 @@
-# AI Engineering Foundations
+# AI Engineer Path
 
-Learning AI engineering from zero. Five stages, each with a fixed done-line. Dates are soft, done-lines are not.
+A self-paced path from zero to building and shipping AI products. Each lesson ends with a done-line: something you build or explain.
 
-The site lives in `index.html` (open it locally, or enable GitHub Pages on this repo to host it).
+The site lives in `index.html` (progress is saved in your browser only).
 
-## Done-lines
+## Part 1: Foundations (soft target Jan 18)
 
-- [ ] **Stage 1: Python for data and tools** (Dec 19 to 24): clean a messy dataset, plot it, push with one test passing
-- [ ] **Stage 2: Math for ML** (Dec 25 to Jan 2): derive the linear-fit gradient by hand and explain loss
-- [ ] **Stage 3: Classical ML** (Jan 3 to 9): from-scratch linear regression that matches scikit-learn
-- [ ] **Stage 4: Deep learning with PyTorch** (Jan 10 to 15): hand-written backprop and a trained classifier
-- [ ] **Stage 5: What a GPT is** (Jan 16 to 18): explain with a worked example how a GPT produces its next word
+- [ ] **Stage 1: Python for data and tools**: clean a messy dataset, plot it, push with one test passing
+- [ ] **Stage 2: Math for ML**: derive the linear-fit gradient by hand and explain loss
+- [ ] **Stage 3: Classical ML**: from-scratch linear regression that matches scikit-learn
+- [ ] **Stage 4: Deep learning with PyTorch**: hand-written backprop and a trained classifier
+- [ ] **Stage 5: What a GPT is**: explain with a worked example how a GPT produces its next word
+
+## Part 2: Engineer track (spring)
+
+- [ ] **Stage 6: Build with LLM APIs**: a tested program that calls an LLM API, uses a tool, and handles errors
+- [ ] **Stage 7: RAG, agents, and evals**: retrieval over your own documents with an eval set that reports accuracy
+- [ ] **Stage 8: Ship it**: one project on a public URL, containerized
+- [ ] **Stage 9: Capstone**: Supply Chain Ops Copilot, deployed, with a README and eval results
 
 ## Layout
 
-- `stage-1-python-data/` through `stage-5-what-is-a-gpt/`: one notebook or script per lesson
+- `stage-N-.../`: one notebook or script per lesson
 - `notes/`: one note per lesson, in your own words
-- `index.html`: the progress site (progress is saved in your browser only)
-
-## After Jan 18
-
-Applied LLM work (retrieval, agents, evaluation), the Supply Chain Copilot capstone, then Docker, AWS basics, and deployment.
