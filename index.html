@@ -57,20 +57,25 @@
   .node.done .s{color:var(--ok)}
   .node.locked{opacity:.65}
   .node.sel{box-shadow:0 0 0 2px var(--focus)}
-  aside{position:fixed;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--panel);border-left:1px solid var(--line);padding:22px;overflow:auto;transform:translateX(100%);transition:transform .25s;z-index:10;visibility:hidden}
-  aside.show{transform:none;visibility:visible}
-  aside h3{margin:0 0 4px;font-size:20px}
-  aside .meta{color:var(--muted);font-size:13px;margin-bottom:14px}
-  aside h4{margin:16px 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-  aside .done-line{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:15px}
-  aside ul{margin:0;padding-left:18px;font-size:15px}
-  aside li{margin:4px 0}
-  aside a{color:var(--accent)}
-  aside code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:13px}
+  #lessonView{max-width:760px;margin:0 auto;padding:22px 28px 90px}
+  #lessonView[hidden]{display:none}
+  #lessonView h3{margin:0 0 4px;font-size:26px}
+  #lessonView .meta{color:var(--muted);font-size:13px;margin-bottom:14px}
+  #lessonView h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  #lessonView .done-line{background:var(--panel2);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:15px}
+  #lessonView ul{margin:0;padding-left:18px;font-size:15px}
+  #lessonView li{margin:4px 0}
+  #lessonView a{color:var(--accent)}
+  #lessonView code{background:var(--panel2);padding:1px 6px;border-radius:5px;font-size:13px}
+  .back{background:transparent;border:0;color:var(--accent);padding:0;margin-bottom:14px;font-size:14px}
+  .stepcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+  .stepcard .sn{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .stepcard p{margin:6px 0;font-size:15px}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-top:10px}
+  .chk input{margin-top:4px;width:18px;height:18px}
   textarea{width:100%;min-height:110px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:14px;resize:vertical}
   .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
   .msg{font-size:13px;color:var(--muted);margin-top:8px;min-height:16px}
-  .close{position:absolute;right:14px;top:12px;background:transparent;border:0;font-size:24px;color:var(--muted)}
   @media (max-width:760px){
     .wrap{padding:16px}
     header{padding:16px}
@@ -102,8 +107,8 @@
       <h2>Start here</h2>
       <p>This is a self-paced path from zero to building and shipping AI products. Each lesson ends with a done-line: something you build or explain, not something you watch.</p>
       <ol>
-        <li>Open the next lesson on the right.</li>
-        <li>Use the linked resource, and do the work in the repo.</li>
+        <li>Open the next lesson, and use the resource it links.</li>
+        <li>Copy the lesson prompt into a new chat to learn it, then do the work in the repo.</li>
         <li>Write what you learned in your own words, then mark it done.</li>
       </ol>
     </div>
@@ -119,117 +124,474 @@
   <div class="row" id="rowB"></div>
 </div>
 
-<aside id="panel" aria-label="Lesson details">
-  <button class="close" id="closeBtn" aria-label="Close details">&times;</button>
-  <div id="panelBody"></div>
-</aside>
+<main id="lessonView" hidden aria-label="Lesson"></main>
 
 <script>
 (function(){
   var STAGES = [
-    {id:1, part:"A", name:"Stage 1: Python for data and tools", when:"Dec 19 to 24", dir:"stage-1-python-data",
-     goal:"Clean a messy dataset, plot it, and push the work to GitHub with one test passing.",
-     lessons:[
-      {t:"Git and GitHub basics", why:"Every later lesson lives in this repo, so this comes first.", done:"Make a commit and push it to this repo from your own computer.",
-       res:[["Pro Git book (free)","https://git-scm.com/book/en/v2"]]},
-      {t:"NumPy arrays", why:"Almost every ML library is built on arrays.", done:"Normalize an array of numbers without writing a loop, and explain why it is faster than a list.",
-       res:[["NumPy: absolute basics for beginners","https://numpy.org/doc/stable/user/absolute_beginners"]]},
-      {t:"pandas tables", why:"Real data is messy tables, and this is how you tame them.", done:"Load a CSV, fill or drop missing values, and produce one grouped summary table.",
-       res:[["10 minutes to pandas","https://pandas.pydata.org/docs/user_guide/10min.html"]]},
-      {t:"Plots and a first test", why:"Tests are what make your code trustworthy to an employer.", done:"Plot one cleaned column and push one passing pytest test for your cleaning function.",
-       res:[["pytest: get started","https://docs.pytest.org/en/9.0.x/getting-started.html"]]}
-     ]},
-    {id:2, part:"A", name:"Stage 2: Math for ML", when:"Dec 25 to Jan 2", dir:"stage-2-math-for-ml",
-     goal:"Derive the gradient for a line fit by hand and explain what loss means to someone else.",
-     lessons:[
-      {t:"Vectors and matrices as data", why:"A dataset is a matrix, and a model is mostly matrix math.", done:"Multiply a matrix by a vector by hand, check it in NumPy, and explain what the result means.",
-       res:[["3Blue1Brown: Essence of Linear Algebra","https://3blue1brown.com/topics/linear-algebra"],["Your MATH 304 notes",""]]},
-      {t:"Derivatives and the chain rule", why:"Training a network is the chain rule applied many times.", done:"Differentiate (3x + 1)^2 two ways and explain why they match.",
-       res:[["3Blue1Brown: Essence of Calculus","https://3blue1brown.com/topics/calculus"]]},
-      {t:"Loss and gradients", why:"Loss is how a model knows it is wrong, and the gradient says which way to move.", done:"For three data points, compute the mean squared error for three values of w, then find the best w by calculus.",
-       res:[["3Blue1Brown: Neural Networks series","https://3blue1brown.com/neural-networks"]]},
-      {t:"Probability and spread", why:"You need it to judge whether a result is real or luck.", done:"Explain mean, variance, and a distribution using one real dataset of your own.",
-       res:[["Your STAT 211 notes",""]]}
-     ]},
-    {id:3, part:"A", name:"Stage 3: Classical machine learning", when:"Jan 3 to 9", dir:"stage-3-classical-ml",
-     goal:"Build linear regression from scratch in NumPy and match the standard library's answer.",
-     lessons:[
-      {t:"Linear regression from scratch", why:"The simplest model, and the template for all the others.", done:"Implement linear regression with gradient descent in NumPy and match scikit-learn's coefficients.",
-       res:[["An Introduction to Statistical Learning with Python (free)","https://statlearning.com"]]},
-      {t:"Logistic regression", why:"The first classifier, and the last layer of many neural networks.", done:"Classify a small dataset with your own logistic regression and report accuracy on held-out data.",
-       res:[["An Introduction to Statistical Learning with Python (free)","https://statlearning.com"]]},
-      {t:"Overfitting and validation", why:"The most common way a model looks good and fails in practice.", done:"Show a model that overfits, then fix it with a train/test split or cross-validation, and explain the fix.",
-       res:[["scikit-learn: getting started","https://scikit-learn.org/stable/getting_started"]]},
-      {t:"Trees and ensembles", why:"Often the strongest choice for business data like supply chain tables.", done:"Compare a random forest to a linear model on one dataset and write a three-sentence conclusion.",
-       res:[["scikit-learn: getting started","https://scikit-learn.org/stable/getting_started"]]}
-     ]},
-    {id:4, part:"A", name:"Stage 4: Deep learning with PyTorch", when:"Jan 10 to 15", dir:"stage-4-deep-learning",
-     goal:"Write backprop for a tiny network by hand and train a classifier in PyTorch.",
-     lessons:[
-      {t:"What a neural network is", why:"Layers, weights, and activations are the vocabulary of everything after this.", done:"Draw a two-layer network and compute one forward pass by hand with small numbers.",
-       res:[["3Blue1Brown: Neural Networks series","https://3blue1brown.com/neural-networks"]]},
-      {t:"Backpropagation", why:"This is how every modern model learns.", done:"Write backprop for a tiny network from scratch and check it against a numerical gradient.",
-       res:[["Karpathy: Neural Networks, Zero to Hero","https://karpathy.ai/zero-to-hero.html"]]},
-      {t:"PyTorch basics", why:"The tool nearly all current research and products use.", done:"Train a small classifier in PyTorch end to end.",
-       res:[["PyTorch: Learn the Basics","https://pytorch.org/tutorials/beginner/basics/intro.html"]]},
-      {t:"Training loops and evaluation", why:"Knowing when training is working is half of the job.", done:"Plot training and validation loss and explain what the gap between them tells you.",
-       res:[["PyTorch: Learn the Basics","https://pytorch.org/tutorials/beginner/basics/intro.html"]]}
-     ]},
-    {id:5, part:"A", name:"Stage 5: What a GPT is", when:"Jan 16 to 18", dir:"stage-5-what-is-a-gpt",
-     goal:"Explain, with a worked example, how a GPT produces its next word. This is the milestone, not the finish.",
-     lessons:[
-      {t:"Next-word prediction", why:"This one idea is what a language model does.", done:"Build a tiny word-pair (bigram) predictor and explain how it relates to a GPT.",
-       res:[["Karpathy: Neural Networks, Zero to Hero","https://karpathy.ai/zero-to-hero.html"]]},
-      {t:"Tokens and embeddings", why:"How text becomes numbers a model can use.", done:"Tokenize a sentence with a real tokenizer and explain what an embedding is.",
-       res:[["Hugging Face LLM course","https://huggingface.co/learn/llm-course/chapter1/1"]]},
-      {t:"Attention", why:"The mechanism that made modern language models work.", done:"Explain attention to someone else using one short sentence as the worked example.",
-       res:[["3Blue1Brown: Neural Networks series","https://3blue1brown.com/neural-networks"]]},
-      {t:"Run a pretrained model", why:"In practice you use existing models, so you must be able to run one.", done:"Run a small pretrained model, then explain each step from input text to output word.",
-       res:[["Hugging Face LLM course","https://huggingface.co/learn/llm-course/chapter1/1"]]}
-     ]},
-    {id:6, part:"B", name:"Stage 6: Build with LLM APIs", when:"Spring", dir:"stage-6-llm-apis",
-     goal:"A tested Python program that calls an LLM API, uses a tool, and handles errors.",
-     lessons:[
-      {t:"Calling a model from code", why:"This is the core skill of an AI engineer.", done:"Send a prompt through the Claude API from Python and print a structured result.",
-       res:[["Anthropic Academy courses","https://anthropic.skilljar.com"]]},
-      {t:"Tool use", why:"Tools let a model act on your data instead of only talking.", done:"Give the model one tool, such as a SQL lookup, and show it calling the tool correctly.",
-       res:[["Anthropic Academy courses","https://anthropic.skilljar.com"]]},
-      {t:"Prompts, errors, and cost", why:"Production code has to survive bad input, failures, and a budget.", done:"Add retries, input checks, and a per-request cost log, with tests for each.",
-       res:[["Anthropic Academy courses","https://anthropic.skilljar.com"]]}
-     ]},
-    {id:7, part:"B", name:"Stage 7: RAG, agents, and evals", when:"Spring", dir:"stage-7-rag-agents-evals",
-     goal:"A retrieval system over your own documents, with an eval set that reports how often it is right.",
-     lessons:[
-      {t:"Retrieval (RAG)", why:"Lets a model answer from documents it was never trained on.", done:"Answer questions over a folder of your own documents and show the source for each answer.",
-       res:[["Hugging Face LLM course","https://huggingface.co/learn/llm-course/chapter1/1"]]},
-      {t:"Agents and MCP", why:"Agents chain tool calls to finish multi-step tasks.", done:"Build an agent that completes a three-step task and logs each tool call.",
-       res:[["Anthropic Academy courses","https://anthropic.skilljar.com"]]},
-      {t:"Evals", why:"Without a score, you cannot tell whether a change helped.", done:"Write 20 test questions with expected answers and report accuracy before and after one change.",
-       res:[["Anthropic Academy courses","https://anthropic.skilljar.com"]]}
-     ]},
-    {id:8, part:"B", name:"Stage 8: Ship it", when:"Spring", dir:"stage-8-ship-it",
-     goal:"One of your projects running at a public URL, packaged so someone else can run it.",
-     lessons:[
-      {t:"Docker", why:"Makes your project run the same on any machine.", done:"Containerize one project and run it from a clean checkout.",
-       res:[["Resource gets verified when you reach this lesson",""]]},
-      {t:"Deploy to the cloud", why:"A live link is worth more than a repo to most reviewers.", done:"Put one project on a public URL and list what it costs per month.",
-       res:[["Resource gets verified when you reach this lesson",""]]},
-      {t:"Monitoring and logs", why:"You find out about failures from logs, not from users.", done:"Show a log line for a failed request and explain how you would catch it.",
-       res:[["Resource gets verified when you reach this lesson",""]]}
-     ]},
-    {id:9, part:"B", name:"Stage 9: Capstone", when:"Spring", dir:"stage-9-capstone",
-     goal:"Supply Chain Ops Copilot: an LLM agent over SQL data with forecasting and optimization, deployed, with a README and eval results.",
-     lessons:[
-      {t:"Design and data", why:"Scope decides whether the capstone gets finished.", done:"Write a one-page design and load a realistic supply chain dataset into a database.",
-       res:[["Your design notes",""]]},
-      {t:"Agent, forecasting, optimization", why:"This is where your ISE background shows.", done:"The agent answers a question using SQL, a forecast, and an optimization result in one response.",
-       res:[["Your design notes",""]]},
-      {t:"Evals, deploy, write-up", why:"A write-up with numbers is what you put on a resume.", done:"Deploy it, publish eval results, and write a README a stranger can follow.",
-       res:[["Your design notes",""]]}
-     ]}
-  ];
+ {
+  "id": 0,
+  "part": "A",
+  "name": "Stage 0: Foundations",
+  "when": "Dec 19 to 25",
+  "dir": "stage-0-foundations",
+  "goal": "A tested Python script that calls Claude with one tool, and you can explain what a GPT is in five sentences.",
+  "lessons": [
+   {
+    "t": "The big picture",
+    "why": "See what a language model is before any code, so the rest has a place to land.",
+    "done": "Explain what a GPT does in five sentences to someone who has never heard of it.",
+    "res": [
+     [
+      "Karpathy: Intro to Large Language Models (1 hr talk, search this title on YouTube)",
+      "https://www.youtube.com/results?search_query=Karpathy+Intro+to+Large+Language+Models"
+     ],
+     [
+      "3Blue1Brown: Neural Networks series (has an LLM explainer)",
+      "https://3blue1brown.com/neural-networks"
+     ]
+    ]
+   },
+   {
+    "t": "Git, VS Code, and environments",
+    "why": "Every lesson lives in this repo, and virtual environments keep projects from breaking each other.",
+    "done": "Make a commit and push it from your own computer, and run code inside a fresh virtual environment.",
+    "res": [
+     [
+      "Pro Git book (free)",
+      "https://git-scm.com/book/en/v2"
+     ]
+    ]
+   },
+   {
+    "t": "Data in Python: NumPy, pandas, tests",
+    "why": "Real data is messy tables, and tests make your code trustworthy.",
+    "done": "Clean a messy CSV, plot one column, and push one passing pytest test for your cleaning function. Write it yourself first, then ask AI to review it.",
+    "res": [
+     [
+      "NumPy: absolute basics",
+      "https://numpy.org/doc/stable/user/absolute_beginners"
+     ],
+     [
+      "10 minutes to pandas",
+      "https://pandas.pydata.org/docs/user_guide/10min.html"
+     ],
+     [
+      "pytest: get started",
+      "https://docs.pytest.org/en/9.0.x/getting-started.html"
+     ]
+    ]
+   },
+   {
+    "t": "Call Claude from code",
+    "why": "Calling a model from code is the core skill of an AI engineer.",
+    "done": "A tested script that sends a prompt to the Claude API, lets the model use one tool, and handles an API error.",
+    "res": [
+     [
+      "Anthropic Academy courses",
+      "https://anthropic.skilljar.com"
+     ],
+     [
+      "requests docs",
+      "https://requests.readthedocs.io"
+     ],
+     [
+      "Pydantic docs",
+      "https://docs.pydantic.dev/latest/"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "part": "A",
+  "name": "Stage 1: Math and SQL",
+  "when": "Dec 26 to Jan 2",
+  "dir": "stage-1-math-sql",
+  "goal": "Derive the gradient for a line fit by hand and run five SQL queries.",
+  "lessons": [
+   {
+    "t": "Vectors and matrices as data",
+    "why": "A dataset is a matrix, and a model is mostly matrix math.",
+    "done": "Multiply a matrix by a vector by hand, check it in NumPy, and explain what the result means.",
+    "res": [
+     [
+      "3Blue1Brown: Essence of Linear Algebra",
+      "https://3blue1brown.com/topics/linear-algebra"
+     ],
+     [
+      "Your MATH 304 notes",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Derivatives and the chain rule",
+    "why": "Training a network is the chain rule applied many times.",
+    "done": "Differentiate (3x + 1)^2 two ways and explain why they match.",
+    "res": [
+     [
+      "3Blue1Brown: Essence of Calculus",
+      "https://3blue1brown.com/topics/calculus"
+     ]
+    ]
+   },
+   {
+    "t": "Loss and gradients",
+    "why": "Loss is how a model knows it is wrong, and the gradient says which way to move.",
+    "done": "For the points (1,2), (2,3), (3,5), compute the mean squared error for three values of w, then find the best w by calculus.",
+    "res": [
+     [
+      "3Blue1Brown: Neural Networks series",
+      "https://3blue1brown.com/neural-networks"
+     ]
+    ]
+   },
+   {
+    "t": "SQL basics",
+    "why": "Your capstone and most business data live in databases.",
+    "done": "Write five queries (filter, join, group, aggregate, sort) on a small dataset and explain each.",
+    "res": [
+     [
+      "Resource gets verified when you reach this lesson",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "part": "A",
+  "name": "Stage 2: Classical machine learning",
+  "when": "Jan 3 to 9 (light week)",
+  "dir": "stage-2-classical-ml",
+  "goal": "Build linear regression from scratch in NumPy, match scikit-learn, and score your Stage 0 script with an eval set.",
+  "lessons": [
+   {
+    "t": "Linear regression from scratch",
+    "why": "The simplest model, and the template for all the others.",
+    "done": "Implement linear regression with gradient descent in NumPy and match scikit-learn's coefficients.",
+    "res": [
+     [
+      "An Introduction to Statistical Learning with Python (free)",
+      "https://statlearning.com"
+     ]
+    ]
+   },
+   {
+    "t": "Overfitting and validation",
+    "why": "The most common way a model looks good and fails in practice.",
+    "done": "Show a model that overfits, fix it with a train/test split or cross-validation, and explain the fix.",
+    "res": [
+     [
+      "scikit-learn: getting started",
+      "https://scikit-learn.org/stable/getting_started"
+     ]
+    ]
+   },
+   {
+    "t": "A first eval set",
+    "why": "Without a score you cannot tell whether a change helped.",
+    "done": "Write 10 test cases with expected answers for your Stage 0 script and report how many it gets right.",
+    "res": [
+     [
+      "Hamel Husain: Your AI Product Needs Evals",
+      "https://hamel.dev/blog/posts/evals/"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "part": "A",
+  "name": "Stage 3: Deep learning",
+  "when": "Jan 10 to 15",
+  "dir": "stage-3-deep-learning",
+  "goal": "Write backprop for a tiny network by hand and train a classifier in PyTorch.",
+  "lessons": [
+   {
+    "t": "What a neural network is",
+    "why": "Layers, weights, and activations are the vocabulary of everything after this.",
+    "done": "Draw a two-layer network and compute one forward pass by hand with small numbers.",
+    "res": [
+     [
+      "3Blue1Brown: Neural Networks series",
+      "https://3blue1brown.com/neural-networks"
+     ]
+    ]
+   },
+   {
+    "t": "Backpropagation",
+    "why": "This is how every modern model learns.",
+    "done": "Write backprop for a tiny network from scratch and check it against a numerical gradient.",
+    "res": [
+     [
+      "Karpathy: Neural Networks, Zero to Hero (start with micrograd)",
+      "https://karpathy.ai/zero-to-hero.html"
+     ]
+    ]
+   },
+   {
+    "t": "PyTorch basics",
+    "why": "The tool nearly all current research and products use.",
+    "done": "Train a small classifier in PyTorch end to end.",
+    "res": [
+     [
+      "PyTorch: Learn the Basics",
+      "https://pytorch.org/tutorials/beginner/basics/intro.html"
+     ]
+    ]
+   },
+   {
+    "t": "Training loops and evaluation",
+    "why": "Knowing when training is working is half of the job.",
+    "done": "Plot training and validation loss and explain what the gap between them tells you.",
+    "res": [
+     [
+      "PyTorch: Learn the Basics",
+      "https://pytorch.org/tutorials/beginner/basics/intro.html"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "part": "A",
+  "name": "Stage 4: What a GPT is",
+  "when": "Jan 16 to 18",
+  "dir": "stage-4-what-is-a-gpt",
+  "goal": "Explain, with a worked example, how a GPT produces its next word. This is the milestone, not the finish.",
+  "lessons": [
+   {
+    "t": "Next-word prediction",
+    "why": "This one idea is what a language model does.",
+    "done": "Build a tiny word-pair (bigram) predictor and explain how it relates to a GPT.",
+    "res": [
+     [
+      "Karpathy: Neural Networks, Zero to Hero",
+      "https://karpathy.ai/zero-to-hero.html"
+     ]
+    ]
+   },
+   {
+    "t": "Tokens and embeddings",
+    "why": "How text becomes numbers a model can use.",
+    "done": "Tokenize a sentence with a real tokenizer and explain what an embedding is.",
+    "res": [
+     [
+      "Hugging Face LLM course",
+      "https://huggingface.co/learn/llm-course/chapter1/1"
+     ]
+    ]
+   },
+   {
+    "t": "Attention",
+    "why": "The mechanism that made modern language models work.",
+    "done": "Explain attention to someone else using one short sentence as the worked example.",
+    "res": [
+     [
+      "3Blue1Brown: Neural Networks series (attention chapter)",
+      "https://3blue1brown.com/neural-networks"
+     ],
+     [
+      "Jay Alammar: The Illustrated Transformer",
+      "https://jalammar.github.io/illustrated-transformer/"
+     ]
+    ]
+   },
+   {
+    "t": "Watch a GPT get built",
+    "why": "Seeing the whole thing built in one sitting ties the stage together. You build it yourself in spring.",
+    "done": "Watch Karpathy's \"Let's build GPT\" and explain each step from input text to output word.",
+    "res": [
+     [
+      "Karpathy: Let's build GPT (1h56m)",
+      "https://youtu.be/kCc8FmEb1nY"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "part": "B",
+  "name": "Stage 5: Build with LLM APIs",
+  "when": "Spring",
+  "dir": "stage-5-llm-apis",
+  "goal": "A tested Python program that calls an LLM API, uses tools, and handles errors and cost.",
+  "lessons": [
+   {
+    "t": "Structured output and tool use",
+    "why": "Tools let a model act on your data instead of only talking.",
+    "done": "Give the model a SQL lookup tool and show it calling the tool correctly with validated output.",
+    "res": [
+     [
+      "Anthropic Academy courses",
+      "https://anthropic.skilljar.com"
+     ],
+     [
+      "Anthropic: Building effective agents",
+      "https://www.anthropic.com/engineering/building-effective-agents"
+     ]
+    ]
+   },
+   {
+    "t": "Prompts, errors, and cost",
+    "why": "Production code has to survive bad input, failures, and a budget.",
+    "done": "Add retries, input checks, and a per-request cost log, with tests for each.",
+    "res": [
+     [
+      "Anthropic Academy courses",
+      "https://anthropic.skilljar.com"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "part": "B",
+  "name": "Stage 6: RAG, agents, and evals",
+  "when": "Spring",
+  "dir": "stage-6-rag-agents-evals",
+  "goal": "A retrieval system over your own documents, with an eval set that reports how often it is right.",
+  "lessons": [
+   {
+    "t": "Retrieval (RAG)",
+    "why": "Lets a model answer from documents it was never trained on.",
+    "done": "Answer questions over a folder of your own documents and show the source for each answer.",
+    "res": [
+     [
+      "Hugging Face LLM course",
+      "https://huggingface.co/learn/llm-course/chapter1/1"
+     ]
+    ]
+   },
+   {
+    "t": "Agents and MCP",
+    "why": "Agents chain tool calls to finish multi-step tasks.",
+    "done": "Build an agent that completes a three-step task and logs each tool call.",
+    "res": [
+     [
+      "Hugging Face Agents course",
+      "https://huggingface.co/learn/agents-course"
+     ],
+     [
+      "Anthropic Academy courses",
+      "https://anthropic.skilljar.com"
+     ]
+    ]
+   },
+   {
+    "t": "Evals at scale",
+    "why": "A pass rate is a product decision, not a demand for 100 percent.",
+    "done": "Write 20 test questions with expected answers and report accuracy before and after one change.",
+    "res": [
+     [
+      "Hamel Husain: Your AI Product Needs Evals",
+      "https://hamel.dev/blog/posts/evals/"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "part": "B",
+  "name": "Stage 7: Ship it",
+  "when": "Spring",
+  "dir": "stage-7-ship-it",
+  "goal": "One of your projects running at a public URL, packaged so someone else can run it.",
+  "lessons": [
+   {
+    "t": "Docker",
+    "why": "Makes your project run the same on any machine.",
+    "done": "Containerize one project and run it from a clean checkout.",
+    "res": [
+     [
+      "Resource gets verified when you reach this lesson",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Deploy to the cloud",
+    "why": "A live link is worth more than a repo to most reviewers.",
+    "done": "Put one project on a public URL and list what it costs per month.",
+    "res": [
+     [
+      "Resource gets verified when you reach this lesson",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Monitoring and logs",
+    "why": "You find out about failures from logs, not from users.",
+    "done": "Show a log line for a failed request and explain how you would catch it.",
+    "res": [
+     [
+      "Resource gets verified when you reach this lesson",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "part": "B",
+  "name": "Stage 8: Capstone",
+  "when": "Spring",
+  "dir": "stage-8-capstone",
+  "goal": "Supply Chain Ops Copilot: an LLM agent over SQL data with forecasting and optimization, deployed, with a README and eval results.",
+  "lessons": [
+   {
+    "t": "Design and data",
+    "why": "Scope decides whether the capstone gets finished.",
+    "done": "Write a one-page design and load a realistic supply chain dataset into a database.",
+    "res": [
+     [
+      "Your design notes",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Agent, forecasting, optimization",
+    "why": "This is where your ISE background shows.",
+    "done": "The agent answers a question using SQL, a forecast, and an optimization result in one response.",
+    "res": [
+     [
+      "Google OR-Tools: Python guide",
+      "https://developers.google.com/optimization/introduction/python"
+     ],
+     [
+      "Your design notes",
+      ""
+     ]
+    ]
+   },
+   {
+    "t": "Evals, deploy, write-up",
+    "why": "A write-up with numbers is what you put on a resume.",
+    "done": "Deploy it, publish eval results, and write a README a stranger can follow.",
+    "res": [
+     [
+      "Your design notes",
+      ""
+     ]
+    ]
+   }
+  ]
+ }
+];
 
-  var KEY = "aep_progress_v1", THEME = "aep_theme_v1";
+  var KEY = "aep_progress_v2", THEME = "aep_theme_v1";
   var state = {done:{}, notes:{}};
   var selected = null;
 
@@ -289,19 +651,32 @@
     nc.appendChild(go);
   }
 
-  function openPanel(id){
-    selected = id;
+  var ticks = {};
+  function openPanel(id){ if(location.hash === "#"+id){ route(); } else { location.hash = id; } }
+  function closePanel(){ if(location.hash){ location.hash = ""; } else { route(); } }
+
+  function route(){
+    var id = (location.hash||"").replace("#","");
     var l = flat.filter(function(x){return x.id===id;})[0];
+    var home = document.querySelector(".wrap"), view = document.getElementById("lessonView");
+    if(!l){ view.hidden = true; home.hidden = false; render(); return; }
+    home.hidden = true; view.hidden = false; window.scrollTo(0,0);
+    buildLesson(l, view);
+  }
+
+  function step(n, title){ var c = el("section","stepcard"); c.appendChild(el("div","sn","Step "+n)); c.appendChild(el("h4",null,title)); return c; }
+
+  function buildLesson(l, view){
     var st = status(l);
-    var body = document.getElementById("panelBody");
-    body.innerHTML = "";
-    body.appendChild(el("h3",null,l.stage.name.split(":")[0]+", lesson "+(l.idx+1)+": "+l.t));
-    body.appendChild(el("div","meta",label(st)));
-    body.appendChild(el("h4",null,"Why this matters"));
-    body.appendChild(el("div",null,l.why));
-    body.appendChild(el("h4",null,"Done-line"));
-    body.appendChild(el("div","done-line",l.done));
-    body.appendChild(el("h4",null,"Resources"));
+    view.innerHTML = "";
+    var back = el("button","back","< Back to the path"); back.type = "button"; back.addEventListener("click", closePanel);
+    view.appendChild(back);
+    view.appendChild(el("h3",null,l.stage.name.split(":")[0]+", lesson "+(l.idx+1)+": "+l.t));
+    view.appendChild(el("div","meta",label(st)+" . "+l.stage.name.split(": ")[1]));
+    view.appendChild(el("p",null,l.why));
+
+    var c1 = step(1,"Learn it from the resource");
+    c1.appendChild(el("p",null,"The resource is your teacher here. Read or watch it, then close it."));
     var ul = el("ul");
     l.res.forEach(function(r){
       var li = el("li");
@@ -309,38 +684,64 @@
       else { li.textContent = r[0]; }
       ul.appendChild(li);
     });
-    body.appendChild(ul);
-    body.appendChild(el("h4",null,"Where the work goes"));
-    var where = el("div");
-    where.appendChild(document.createTextNode("In the repo, under "));
-    where.appendChild(el("code",null,l.stage.dir+"/"));
-    where.appendChild(document.createTextNode(". One notebook or script per lesson."));
-    body.appendChild(where);
-    body.appendChild(el("h4",null,"Your own words (what did you learn?)"));
+    c1.appendChild(ul); view.appendChild(c1);
+
+    var c2 = step(2,"Practice with Claude");
+    c2.appendChild(el("p",null,"Open a new chat in your AI Engineer Path project and paste this. Try each exercise cold, then paste your attempt for a check."));
+    var promptText = "Lesson: "+l.stage.name+", lesson "+(l.idx+1)+": "+l.t+". Done-line: "+l.done+" I just finished the resource. Give me one worked example, then let me try the next one cold.";
+    var pt = el("textarea"); pt.value = promptText; pt.readOnly = true; pt.setAttribute("aria-label","Prompt to paste into your project chat"); pt.style.minHeight = "84px";
+    c2.appendChild(pt);
+    var cp = el("button","ghost","Copy prompt"); cp.type = "button"; cp.style.marginTop = "8px";
+    cp.addEventListener("click", function(){
+      var ok = function(){ cp.textContent = "Copied"; setTimeout(function(){ cp.textContent = "Copy prompt"; },1500); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(promptText).then(ok, function(){ pt.select(); }); }
+      else { pt.select(); document.execCommand("copy"); ok(); }
+    });
+    c2.appendChild(cp); view.appendChild(c2);
+
+    var c3 = step(3,"Build it in the repo");
+    var w = el("p"); w.appendChild(document.createTextNode("Put the work under ")); w.appendChild(el("code",null,l.stage.dir+"/")); w.appendChild(document.createTextNode(". One notebook or script per lesson. Write it yourself first, then ask AI to review it."));
+    c3.appendChild(w); view.appendChild(c3);
+
+    var c4 = step(4,"Check the done-line");
+    c4.appendChild(el("div","done-line",l.done));
+    var lab = el("label","chk"); var cb = el("input"); cb.type = "checkbox"; cb.checked = !!ticks[l.id] || isDone(l);
+    lab.appendChild(cb); lab.appendChild(el("span",null,"I did this myself and it works."));
+    c4.appendChild(lab);
+    c4.appendChild(el("h4",null,"Your own words (what did you learn?)")).style.marginTop = "14px";
     var ta = el("textarea"); ta.value = state.notes[l.id] || ""; ta.setAttribute("aria-label","Your notes for this lesson");
     ta.addEventListener("input", function(){ state.notes[l.id] = ta.value; save(); });
-    body.appendChild(ta);
+    c4.appendChild(ta);
     var actions = el("div","actions");
     var btn = el("button","primary", isDone(l) ? "Mark as not done" : "Mark done"); btn.type = "button";
     var msg = el("div","msg");
-    if(!isDone(l) && !isUnlocked(l)){ btn.disabled = true; msg.textContent = "Finish the lesson before this one first."; }
+    function sync(){
+      var locked = !isDone(l) && !isUnlocked(l);
+      btn.disabled = locked || (!isDone(l) && !cb.checked);
+      msg.textContent = locked ? "Finish the lesson before this one first." : (!isDone(l) && !cb.checked ? "Tick the box once you have done the done-line yourself." : "");
+    }
+    cb.addEventListener("change", function(){ ticks[l.id] = cb.checked; sync(); });
     btn.addEventListener("click", function(){
-      if(isDone(l)){ for(var i=flat.indexOf(l);i<flat.length;i++){ delete state.done[flat[i].id]; } }
+      if(isDone(l)){ for(var i=flat.indexOf(l);i<flat.length;i++){ delete state.done[flat[i].id]; } delete ticks[l.id]; }
       else { state.done[l.id] = true; }
-      save(); render(); openPanel(l.id);
+      save(); render(); buildLesson(l, view);
     });
-    actions.appendChild(btn);
-    body.appendChild(actions); body.appendChild(msg);
-    document.getElementById("panel").classList.add("show");
+    actions.appendChild(btn); c4.appendChild(actions); c4.appendChild(msg);
+    sync();
+    view.appendChild(c4);
+
+    var nav = el("div","actions");
+    var nx = flat[flat.indexOf(l)+1];
+    if(isDone(l) && nx){ var nb = el("button","primary","Next lesson"); nb.type = "button"; nb.addEventListener("click", function(){ openPanel(nx.id); }); nav.appendChild(nb); }
+    view.appendChild(nav);
     render();
   }
 
-  function closePanel(){ document.getElementById("panel").classList.remove("show"); selected = null; render(); }
-  document.getElementById("closeBtn").addEventListener("click", closePanel);
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closePanel(); });
+  window.addEventListener("hashchange", route);
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && location.hash){ closePanel(); } });
   document.getElementById("reset").addEventListener("click", function(){
     if(window.confirm("Reset all progress and notes on this browser?")){
-      state = {done:{}, notes:{}}; save(); closePanel();
+      state = {done:{}, notes:{}}; ticks = {}; save(); closePanel();
     }
   });
   var tb = document.getElementById("themeBtn");
@@ -352,7 +753,7 @@
     syncTheme();
   });
 
-  load(); syncTheme(); render();
+  load(); syncTheme(); render(); route();
 })();
 </script>
 </body>
